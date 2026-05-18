@@ -1,0 +1,73 @@
+<!-- { navigation menu } start -->
+<aside class="app-sidebar app-light-sidebar">
+    <div class="app-navbar-wrapper">
+        <div class="brand-link brand-logo">
+            <a href="{{ guard_dashboard_route() }}" class="b-brand">
+                <!-- ========   change your logo hear   ============ -->
+                <img src="{{ $logo }}" alt="" class="logo logo-lg" width="223" height="35" />
+            </a>
+        </div>
+        <div class="navbar-content">
+            <ul class="app-navbar">
+                <li class="nav-item {{ is_active('admin.dashboard') }}">
+                    <a href="{{ guard_dashboard_route() }}" class="nav-link">
+                        <span class="nav-icon">
+                            <i class="ti ti-layout-2"></i>
+                        </span>
+                        <span class="nav-text">{{trans('dashboard/header.main_dashboard') }}</span>
+
+                    </a>
+                </li>
+                <!-- Start AdminPanelSetting -->
+                <li class="nav-item nav-hasmenu {{ is_open(['admin.mainSettings.index']) }}">
+                    <a href="#!" class="nav-link"><span class="nav-icon"><i class="ti ti-layout-2"></i></span><span
+                            class="nav-text">{{ trans('dashboard/sidebar.admin_main_settings_sidebar_title') }}</span><span class="nav-arrow"><i
+                                data-feather="chevron-right"></i></span></a>
+                    <ul class="nav-submenu">
+                        <li class="nav-item">
+                            <a class="nav-link {{ is_active('admin.mainSettings.index') }}" href="{{route('admin.mainSettings.index')}}">{{ trans('dashboard/sidebar.main_settings_sidebar_title') }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- End AdminPanelSetting -->
+
+
+                @ownerOnly
+                <!-- Start Client -->
+                <li class="nav-item nav-hasmenu {{ is_open(['admin.clients.index']) }}">
+                    <a href="#!" class="nav-link"><span class="nav-icon"><i class="ti ti-award"></i></span><span class="nav-text">{{
+                            trans('dashboard/sidebar.admin_client_sidebar_title') }}</span><span class="nav-arrow"><i
+                                data-feather="chevron-right"></i></span></a>
+                    <ul class="nav-submenu">
+                        <li class="nav-item">
+                            <a class="nav-link {{ is_active('admin.clients.index') }}"
+                                href="{{route('admin.clients.index')}}">{{
+                                trans('dashboard/sidebar.client_sidebar_title')
+                                }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- End Client -->
+                @endOwnerOnly
+                <!-- Start Slider -->
+                <li class="nav-item nav-hasmenu {{-- is_open(['admin.sliders.index']) --}}">
+                    <a href="#!" class="nav-link">
+                        <span class="nav-icon"><i class="ti ti-slideshow"></i></span>
+                        <span class="nav-text">{{ trans('dashboard/sidebar.admin_slider_sidebar_title') }}</span>
+                        <span class="nav-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li class="nav-item">
+                            <a class="nav-link {{-- is_active('admin.sliders.index') --}}"
+                            href="{{-- route('admin.sliders.index') --}}">
+                                {{ trans('dashboard/sidebar.slider_sidebar_title') }}
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- End Slider -->
+            </ul>
+        </div>
+    </div>
+</aside>
+<!-- { navigation menu } end -->
